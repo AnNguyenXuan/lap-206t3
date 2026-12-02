@@ -23,3 +23,4 @@ Add IP primary gateway theo quy hoạch
 7. Enable default firewall policy
 ```
 
+
