@@ -13,7 +13,7 @@ s	Socket
 
 Cơ chế nén file trên linux 
 tar : gom các file và thư mục thành một file duy nhất và giữ nguyên cấu trúc, do đó kích thước gần như không thay đổi, có metadata ở đầu file định dạng tar
-các công cụ nén gzip và bzip2, hay xz và zstd sẽ thực thi việc nén dữ liệu
+các công cụ nén gzip và bzip2, hay xz và zstd sẽ thực thi việc nén dữ liệu, mỗi công cụ có điểm lợi thế khác nhau
 có thể thực thi nén song song để tăng tốc độ
 
 lệnh nén 
