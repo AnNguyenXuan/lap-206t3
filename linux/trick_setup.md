@@ -125,3 +125,29 @@ Thiết lập cron job.
 crontab -e
 ```
 
+### Thiết lập Service chạy dưới quyền Systemd
+```
+cat << 'EOF' | sudo tee /etc/systemd/system/gemini-hands.service
+[Unit]
+Description=Gemini Hands MCP Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=aiworker
+Group=aiworker
+WorkingDirectory=/opt/workspace
+ExecStart=/usr/local/bin/gemini-hands serve
+Restart=always
+RestartSec=5
+Environment=HOME=/home/aiworker
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+sudo systemctl daemon-reload
+sudo systemctl enable --now gemini-hands
+sudo systemctl status gemini-hands
+```
