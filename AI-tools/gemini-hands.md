@@ -67,6 +67,13 @@ Theo README, gemini-hands chỉ nhận diện đúng 2 loại cấu hình đặt
 A. File quy ước chung: AGENTS.md hoặc CLAUDE.md
 Đặt ngay tại /opt/workspace/AGENTS.md (hoặc CLAUDE.md). Mỗi lần workspace_context được gọi, server sẽ nhúng trực tiếp tối đa 16 KB nội dung file này vào cho Gemini.
 
+# Project Conventions
+
+- Workspace: /opt/workspace (Rocky Linux 9, user: aiworker, không có sudo).
+- Luôn gọi `code_outline` trước khi đọc toàn bộ file lớn.
+- Khi sửa file đã tồn tại, ưu tiên `edit_file` thay vì `write_file`.
+- Không tự ý chạy lệnh destructive (rm -rf, git reset --hard) khi chưa có xác nhận.
+
 B. Agent Skills: .agents/skills/<ten-skill>/SKILL.md
 gemini-hands chỉ quét đúng đường dẫn <workspace>/.agents/skills/*/SKILL.md (nó bỏ qua .claude/skills, .opencode/skills hay skills/ ở thư mục gốc)
 Cấu trúc thư mục chuẩn:
