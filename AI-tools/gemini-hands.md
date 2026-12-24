@@ -97,4 +97,28 @@ description: Kiểm tra log, healthz và cấu hình trước khi deploy hoặc 
 3. Báo cáo tóm tắt các file đã thay đổi và lỗi (nếu có) trước khi đề xuất restart.
 
 Lưu ý: Tối đa 200 skill; mỗi skill chỉ nên giữ name và description ngắn gọn để phần index nằm gọn trong giới hạn 8 KB của initialize và 56 KB của workspace_context.
+
+8. Cấu trúc chuẩn của một SPEC.md
+# SPEC: [Tên tính năng / Task]
+
+## 1. Mục tiêu (Goal)
+- Giải quyết vấn đề gì trong 1-2 câu.
+
+## 2. Phạm vi (Scope & Out of Scope)
+- **In scope:** Những gì bắt buộc làm.
+- **Out of scope:** Những gì TUYỆT ĐỐI không đụng vào / chưa làm ở đợt này.
+
+## 3. File & Kiến trúc liên quan (Files & Architecture)
+- Liệt kê đường dẫn file sẽ tạo mới hoặc chỉnh sửa.
+- Giao diện hàm / API contract / format dữ liệu input-output (nếu có).
+
+## 4. Yêu cầu chi tiết (Requirements)
+- Đánh số từng yêu cầu cụ thể, có điều kiện biên (edge cases) nếu quan trọng.
+
+## 5. Ràng buộc kỹ thuật (Constraints)
+- Ngôn ngữ, version thư viện, OS/môi trường chạy, chuẩn bảo mật hoặc quy ước repo.
+
+## 6. Tiêu chí nghiệm thu (Acceptance Criteria / Verification)
+- Cách AI tự kiểm chứng bằng lệnh terminal (test, build, curl, lint...).
+- Đầu ra mong đợi để coi như hoàn thành.
 ```
